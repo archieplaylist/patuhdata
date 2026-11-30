@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PatuhData — Standalone Host Demo (Embed + Cookie Blocker)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 860px; margin: 40px auto; padding: 0 20px; color: #0f172a; }
+    .card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 20px; background: #f8fafc; }
+    code { background: #e2e8f0; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+    #analytics-status { font-weight: 700; color: #dc2626; }
+    #analytics-status.active { color: #059669; }
+  </style>
+</head>
+<body>
+  <h1>Standalone Website Demo (PatuhData Embed &amp; Cookie Consent)</h1>
+  <div class="card">
+    <p>
+      Halaman ini mensimulasikan website pelanggan yang memasang <code>embed.js</code> dan
+      <code>consent.js</code>. Ganti <code>?siteKey=pk_...</code> di URL dengan
+      <code>publicKey</code> situs Anda dari dashboard.
+    </p>
+    <p>
+      Status Skrip Analitik Terblokir:
+      <span id="analytics-status">DIBLOKIR (menunggu persetujuan cookie Analytics)</span>
+    </p>
+  </div>
+
+  <!-- Declarative blocked analytics script -->
+  <script type="text/plain" data-consent-category="analytics">
+    var el = document.getElementById("analytics-status");
+    if (el) {
+      el.textContent = "AKTIF (skrip berjalan setelah persetujuan cookie Analytics!)";
+      el.className = "active";
+    }
+  </script>
+
+  <div id="embed-target" class="card"></div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var siteKey = params.get("siteKey") || "pk_demo_site";
+      var docType = params.get("doc") || "privacy";
+      var lang = params.get("lang") || "id";
+
+      var target = document.getElementById("embed-target");
+      target.setAttribute("data-patuh-doc", docType);
+      target.setAttribute("data-site", siteKey);
+      target.setAttribute("data-lang", lang);
+
+      var embedScript = document.createElement("script");
+      embedScript.src = "/embed.js";
+      document.body.appendChild(embedScript);
+
+      var consentScript = document.createElement("script");
+      consentScript.src = "/consent.js";
+      consentScript.setAttribute("data-site-key", siteKey);
+      document.body.appendChild(consentScript);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+.env
+.env.local
+drizzle/meta
+public/consent.js
+public/embed.js
+*.log
